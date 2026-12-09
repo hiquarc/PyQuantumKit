@@ -164,12 +164,12 @@ print(qpb.interpret_output_str('1100101', 'r'))
 ### 结果字典的解读：`interpret_result_dict()`方法
 `interpret_output_str()`方法只解读单个`'0'`/`'1'`字符串，而`interpret_result_dict()`方法可以解读由形如 `'0'/'1'字符串 : 出现次数` 的项构成的字典。在大多数量子开发框架中，量子线路运行的结果是正是这样形式的字典，因此可以直接对框架返回的测量结果进行解读。该函数的原型为：
 ```python
-def interpret_result_dict(self, output_dict : dict, protocol : str = 'l') -> list:
+def interpret_result_dict(self, output_dict : dict, protocol : str) -> list:
 ```
 
 - `output_dict`是测量结果字典。
 - `protocol`参数指定按照何种约定进行解读，目前支持两种协议：
-    - `'l'`或`'L'`：按照从左开始约定进行解读（默认方式）；
+    - `'l'`或`'L'`：按照从左开始约定进行解读；
     - `'r'`或`'R'`：按照从右开始约定进行解读。
 - 返回值为由元组 `(解读结果, 出现次数)` 构成的列表。
 

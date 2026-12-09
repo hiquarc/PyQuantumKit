@@ -10,7 +10,7 @@ Qiskit是一个由IBM主导开发的开源量子计算软件栈，基于Python�
 ```
 
 ### pyqpanda3
-pyqpanda3 是 QPanda3（本源量子的高性能量子计算框架）的 Python SDK。它提供了一套全面的工具，用于构建、优化和允许量子线路，以及通过本源量子云服务连接到真实量子硬件。
+pyqpanda3是QPanda3（本源量子的高性能量子计算框架）的Python SDK。它提供了一套全面的工具，用于构建、优化和允许量子线路，以及通过本源量子云服务连接到真实量子硬件。
 
 ```python title="pyqpanda3.py"
 --8<-- "pyquantumkit/translate/translate_scripts/pyqpanda3.py"
@@ -27,7 +27,7 @@ pyqpanda3 是 QPanda3（本源量子的高性能量子计算框架）的 Python 
 ```
 
 ### cqlib
-‌Cqlib 是中国电信旗下中电信量子集团自主研发的开源量子编程框架‌，作为天衍量子计算云平台的配套软件开发工具，提供从量子电路设计、编译优化到真实硬件调用的全链条能力 。‌‌
+‌Cqlib是中国电信旗下中电信量子集团自主研发的开源量子编程框架‌，作为天衍量子计算云平台的配套软件开发工具，提供从量子电路设计、编译优化到真实硬件调用的全链条能力。‌‌
 
 ```python title="cqlib.py"
 --8<-- "pyquantumkit/translate/translate_scripts/cqlib.py"
@@ -35,14 +35,21 @@ pyqpanda3 是 QPanda3（本源量子的高性能量子计算框架）的 Python 
 
 ## 其他量子编程语言
 ### OpenQASM 2.0
-‌OpenQASM 2.0 是一种用于描述量子电路的开放量子汇编语言‌，由 IBM 于 2017 年推出，目前仍是许多量子编程框架和硬件交互的基础格式。‌‌
+‌OpenQASM 2.0 是一种用于描述量子电路的开放量子汇编语言‌，由IBM于2017年推出，目前仍是许多量子编程框架和硬件交互的基础格式。‌‌
 
 ```python title="openqasm2.py"
 --8<-- "pyquantumkit/translate/extra/openqasm2.py"
 ```
 
+### OriginIR
+OriginIR是本源量子的QPanda原生量子程序中间表示（Intermediate Representation, IR），是pyqpanda3生态内序列化、传输与调试量子程序的文本格式。
+
+```python title="originir.py"
+--8<-- "pyquantumkit/translate/extra/originir.py"
+```
+
 ### Q\#
-Q# 是由‌微软开发的开源量子编程语言‌，专门用于编写量子程序，包含在 Microsoft Quantum 开发工具包（QDK）中 。‌‌
+Q# 是由‌微软开发的开源量子编程语言‌，专门用于编写量子程序，包含在Microsoft Quantum开发工具包（QDK）中 。‌‌
 
 ```python title="qsharp.py"
 --8<-- "pyquantumkit/translate/extra/qsharp.py"

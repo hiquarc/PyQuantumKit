@@ -325,3 +325,25 @@ def prog_TestSpecialMethods(builder : QProgramBuilder):
     builder.declare_qvars(sqs)
     gate('H', [sqs])
     builder.measure_all()
+
+# ---------- test cases for merge interpreted results ----------
+class ThreeRepetitionCode(QStruct):
+    def __init__(self, varname=None):
+        super().__init__(varname)
+        self.qubits = QubitArray(3)
+        self.init_qstruct(self.qubits)
+
+    def _interpret_(self, output):
+        raw = self.qubits._interpret_(output)
+        if raw in {'000', '001', '010', '100'}:
+            return '0'
+        elif raw in {'111', '110', '101', '011'}:
+            return '1'
+
+def prog_Test3Code(builder : QProgramBuilder):
+    qs = ThreeRepetitionCode('logic_qubit')
+    builder.declare_qvars(qs)
+    gate('H', [qs.qubits[0]])
+    gate('H', [qs.qubits[1]])
+    gate('H', [qs.qubits[2]])
+    builder.measure_all()

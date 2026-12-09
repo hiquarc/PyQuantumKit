@@ -63,7 +63,8 @@ plugins:
             "自定义量子开发框架支持": "Custom Quantum Frameworks"
             "内置翻译脚本参考": "Built-in Translation Scripts"
             "量子子例程参考（实验性）": "Quantum Subroutines (experimental)"
-            "在Quafu平台上运行高级语言级量子程序": "Running a High-Level-Language Quantum Program on the Quafu Platform"
+            "在Quafu平台上运行高级语言级量子程序": "Running a High-Level Quantum Program on the Quafu Platform"
+            "运行结果分析工具": "Running Result Analysis Tools"
             
       reconfigure_material: true
       docs_structure: folder
@@ -94,7 +95,9 @@ nav:
       - 量子数据类型系统: program-level/guide/type.md
       - 量子变量内存布局和量子比特分配: program-level/guide/memory.md
       - 测量结果的存放与解读: program-level/guide/measure.md
-      - 自定义量子数据类型: program-level/guide/user-define.md 
+      - 运行结果分析工具: program-level/guide/result.md
+      - 自定义量子数据类型: program-level/guide/user-define.md
+  - pyquantumkit-run: pyquantumkit-run.md
   - 实际应用案例:
     - 带参数量子线路的符号表示及检验: examples/z2.md
     - 在Quafu平台上运行高级语言级量子程序: examples/qdata-in-quafu.md

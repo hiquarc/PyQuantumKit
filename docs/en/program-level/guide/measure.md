@@ -164,12 +164,12 @@ It is necessary to first reverse the string so that the character indices corres
 ### Interpretation of the result dictionary: the `interpret_result_dict()` method
 The `interpret_output_str()` method only interprets a single `'0'`/`'1'` string, while the `interpret_result_dict()` method can interpret a dictionary composed of entries of the form `'0'/'1' string : occurrence count`. In most quantum development frameworks, the result of running a quantum circuit is exactly a dictionary of this form, so the measurement result returned by the framework can be interpreted directly. The prototype of this function is:
 ```python
-def interpret_result_dict(self, output_dict : dict, protocol : str = 'l') -> list:
+def interpret_result_dict(self, output_dict : dict, protocol : str) -> list:
 ```
 
 - `output_dict` is the measurement result dictionary.
 - The `protocol` parameter specifies the convention according to which the interpretation is performed, and two protocols are currently supported:
-    - `'l'` or `'L'`: interpret according to the read-from-the-left convention (the default);
+    - `'l'` or `'L'`: interpret according to the read-from-the-left convention;
     - `'r'` or `'R'`: interpret according to the read-from-the-right convention.
 - The return value is a list composed of tuples `(interpretation result, occurrence count)`.
 

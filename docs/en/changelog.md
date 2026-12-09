@@ -1,5 +1,11 @@
 # Changelog
 
+**2026/12/9 v.0.2.2**
+
+- Now, when calling the functions that interpret the output results of a high-level quantum program, the user needs to specify the protocol (a default protocol is no longer provided), and identical interpretation results are merged;
+- Added a series of tools for analyzing running results (the pyquantumkit.result module);
+- Added support for the OriginIR language to the built-in translation scripts;
+
 **2026/11/12 v.0.2.1**
 
 - Adjusted the writing rules of the code translation module to accommodate user-defined translation scripts;

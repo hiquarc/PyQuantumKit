@@ -30,6 +30,7 @@ PyQuantumKit采用“代码翻译”的方式实现对多个量子开发框架�
 PyQuantumKit可以从CircuitIO对象的量子线路导出代码，除了支持上述基于Python的量子开发框架外，还额外支持导出为以下编程语言的代码（名称字符串区分大小写）：
 
 - **OpenQASM 2.0** : `'OpenQASM2.0'` （PyQuantumKit v.0.2.1新增支持）
+- **OriginIR** : `'OriginIR'` （PyQuantumKit v.0.2.2新增支持）
 - **Microsoft Q\#** : `'Q#'`
 - **isQ** : `'isQ'`
 

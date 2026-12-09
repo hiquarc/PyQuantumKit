@@ -73,7 +73,7 @@ class Test_program_std(UT.TestCase):
                 nbits = (qpb.n_qvars_qubits(), qpb.n_measure_cbits())
                 self.assertEqual(input[1], nbits)
 
-    @UT.skip('skip the time consuming case')
+    # @UT.skip('skip the time consuming case')
     def test_compile_result(self):
         cases = {
             (prog_EmptyCir, EmptyCir),
@@ -179,6 +179,34 @@ class Test_program_std(UT.TestCase):
                ({'qnum1': 12, 'qnum2': 39}, 248),
                ({'qnum1': 12, 'qnum2': 53}, 238),
                ({'qnum1': 56, 'qnum2': 39}, 262)]),
+
+            ((prog_Test3Code,
+              {'000': 135,
+               '001': 135,
+               '010': 130,
+               '011': 117,
+               '100': 110,
+               '101': 132,
+               '110': 139,
+               '111': 126},
+               'l'),
+               [({'logic_qubit': '0'}, 510),
+                ({'logic_qubit': '1'}, 514)]),
+
+            ((prog_Test3Code,
+              {'000': 548,
+               '001': 476,},
+               'r'),
+               [({'logic_qubit': '0'}, 1024),]),
+
+            ((prog_Test3Code,
+              {'000': 239,
+               '001': 239,
+               '100': 277,
+               '101': 269},
+               'r'),
+               [({'logic_qubit': '0'}, 755),
+                ({'logic_qubit': '1'}, 269)]),
         ]
         for input in cases:
             with self.subTest(input):

@@ -13,7 +13,17 @@ PyQuantumKit requires Python version >= 3.8 and depends on the following Python 
 - numpy >= 1.22.0
 - packaging >= 20.0
 
-**PyQuantumKit is a piece of middleware focused on code generation** (to specific quantum development frameworks/languages). The software itself is independent and does not depend on any specific quantum development framework. However, **PyQuantumKit can be used together with specific quantum development frameworks to generate code executable on those frameworks.**
+### Clean dependencies
+PyQuantumKit has **clean dependencies**: it does not depend on anything unless necessary, and the above list is all the third-party libraries that PyQuantumKit depends on. Users do not need to establish a separate isolated virtual environment to use PyQuantumKit.
+
+**PyQuantumKit is a piece of middleware focused on code generation** (to specific quantum development frameworks/languages), so the software itself does not depend on any specific quantum development framework.
+
+### Use with specific quantum development frameworks
+PyQuantumKit can be used together with specific quantum development frameworks to generate code executable on those frameworks.
+
+Although PyQuantumKit provides support for several quantum development frameworks (for example qiskit, pyqpanda3, etc.), **when using them together, users only need to install the quantum development frameworks they need**, and do not need to install the frameworks that are not used.
+
+Extensibility: PyQuantumKit also supports users in adding custom quantum development frameworks.
 
 ## GitHub
 

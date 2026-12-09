@@ -153,3 +153,29 @@ def reverse_endianness(num : int, nbits : int) -> int:
     """    
     return remap_bits(num, list(range(nbits - 1, -1, -1)))
 
+
+def substring(string : str, index_list : list[int], from_right : bool = False) -> str:
+    """
+    Get the substring according to an index list
+
+        e.g. string = 'abcdef'
+             index_list = [0,2,3]
+             from_right = False
+          -> 'acd'
+
+        e.g. string = 'abcdef'
+             index_list = [0,2,3]
+             from_right = True
+          -> 'cdf'
+    """
+    ret = ''
+    s = string[::-1] if from_right else string
+    for index in index_list:
+        ret += s[index]
+    return (ret[::-1] if from_right else ret)
+
+def extract_key(a_dict : dict, key_list : list) -> dict:
+    """
+    Extract the (key:value) in a_dict according to key_list
+    """
+    return {k : a_dict[k] for k in key_list if k in a_dict}

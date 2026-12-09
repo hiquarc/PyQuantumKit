@@ -41,6 +41,13 @@ OpenQASM 2.0 is an open quantum assembly language for describing quantum circuit
 --8<-- "pyquantumkit/translate/extra/openqasm2.py"
 ```
 
+### OriginIR
+OriginIR is the native quantum program Intermediate Representation (IR) of Origin Quantum's QPanda, and is the text format for serializing, transmitting, and debugging quantum programs within the pyqpanda3 ecosystem.
+
+```python title="originir.py"
+--8<-- "pyquantumkit/translate/extra/originir.py"
+```
+
 ### Q\#
 Q# is an open-source quantum programming language developed by Microsoft, specifically designed for writing quantum programs, and is included in the Microsoft Quantum Development Kit (QDK).
 

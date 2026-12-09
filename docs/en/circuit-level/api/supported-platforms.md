@@ -30,6 +30,7 @@ Since different quantum development frameworks support different functions, PyQu
 PyQuantumKit can export code from the quantum circuit of a CircuitIO object. In addition to supporting the Python-based quantum development frameworks above, it additionally supports exporting code to the following programming languages (name strings are case-sensitive):
 
 - **OpenQASM 2.0** : `'OpenQASM2.0'` (newly supported in PyQuantumKit v.0.2.1)
+- **OriginIR** : `'OriginIR'` (newly supported in PyQuantumKit v.0.2.2)
 - **Microsoft Q\#** : `'Q#'`
 - **isQ** : `'isQ'`
 

@@ -115,7 +115,7 @@ print(qpbuilder.interpret_output_str('10', 'r'))    # -> {'q1': '0', 'q2': '1'}
 ### Interpretation of the running result dictionary
 Since in most quantum development frameworks the result of running a quantum program is a dictionary composed of entries of the form `measurement-result '0'/'1' string : occurrence count`, the `interpret_result_dict()` method of the `QProgramBuilder` object can be used to interpret the entire result dictionary. The prototype of this function's parameters is:
 ```python
-def interpret_result_dict(self, output_dict : dict, protocol : str = 'l') -> list:
+def interpret_result_dict(self, output_dict : dict, protocol : str) -> list:
 ```
 where `output_dict` is the measurement result dictionary, which can usually be the dictionary of the result of running the quantum circuit on the quantum development framework corresponding to the `framework` parameter directly. The `protocol` parameter specifies the convention according to which the interpretation is performed (currently supporting `l` and `r`).
 
