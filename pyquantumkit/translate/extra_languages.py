@@ -10,6 +10,7 @@ EXTRA_STR = "pyquantumkit.translate.extra."
 LANGUAGES = [("OpenQASM2.0", "openqasm2"),
              ("Q#", "qsharp"),
              ("isQ", "isq"),
+             ("OriginIR", "originir"),
              ]
 ELEMENTS = ["EXPORT_CONSTANTS",
             "IMPORT",

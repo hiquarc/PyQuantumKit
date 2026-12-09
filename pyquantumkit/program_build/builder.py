@@ -7,7 +7,13 @@ from pyquantumkit import CircuitIO
 from pyquantumkit.translate.framework_map import get_reverse_output_str
 from .qtype import QVar, QuantumProgramBuildError, ResultInterpretError
 
-class QProgramBuilder:
+class QProgramBuilderBase:
+    """
+    QProgramBuilder: the base class of quantum program builder.
+    """
+    pass
+
+class SimpleBuilder(QProgramBuilderBase):
     """
     QProgramBuilder: the class to build the quantum program.
     """
@@ -165,12 +171,12 @@ class QProgramBuilder:
             ret[variable.get_varname()] = variable._interpret_(correct_str)
         return ret
 
-    def interpret_result_dict(self, output_dict : dict, protocol : str = 'l') -> list:
+    def interpret_result_dict(self, output_dict : dict, protocol : str) -> list:
         """
         Interpret an output dict.
 
             output_str : (dict) the dict of the running results.
-            protocol   : (str) the protocol in interpretation, default 'l'.
+            protocol   : (str) the protocol in interpretation.
                 - 'l' or 'left': interpret from left, i.e., output_str[0] associated with the first qubit
                 - 'r' or 'right': interpret from right, i.e., output_str[0] associated with the last qubit
 
@@ -178,24 +184,19 @@ class QProgramBuilder:
         """
         if output_dict is None:
             return None
-        ret = []
+        sum_list = []
         for output_str in output_dict:
             result = self.interpret_output_str(output_str, protocol)
             times = output_dict[output_str]
-            ret.append((result, times))
-        return ret
 
-    # @staticmethod
-    # def framework_interpret_protocol(framework : str) -> str:
-    #     """
-    #     Get the interpret protocol of the framework
-
-    #         framework : (str) the framework name
-    #     """
-    #     if get_reverse_output_str(framework):
-    #         return 'r'
-    #     else:
-    #         return 'l'
+            # Merge the same interpreted results
+            for item in sum_list:
+                if item[0] == result:
+                    item[1] += times
+                    break
+            else:
+                sum_list.append([result, times])
+        return [(r, t) for r, t in sum_list]
 
     def n_qvars_qubits(self) -> int:
         """
@@ -207,3 +208,7 @@ class QProgramBuilder:
         Get the number of cbits for storing measurement results.
         """
         return self.__n_measure_cbits
+
+
+# Alias: SimpleBuilder as QProgramBuilder
+QProgramBuilder = SimpleBuilder

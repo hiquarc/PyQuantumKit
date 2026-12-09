@@ -13,14 +13,19 @@ PyQuantumKit要求Python版本>=3.8，且依赖如下Python包：
 - numpy >= 1.22.0
 - packaging >= 20.0
 
-通常，PyQuantumKit需要与受支持的基于Python的量子开发框架（例如qiskit或pyqpanda3等）联合使用。可以在安装PyQuantumKit的同时安装受支持的量子开发框架，例如，使用如下命令在安装PyQuantumKit的同时安装qiskit：
+### 依赖干净
+PyQuantumKit**依赖干净**，非必要不依赖，上述列表即为PyQuantumKit依赖的全部第三方库。用户使用PyQuantumKit无需单独建立隔离的虚拟环境。
 
-```sh
-pip install "pyquantumkit[qiskit]"
-```
+**PyQuantumKit是一个中间件，专注于代码生成**（到具体的量子开发框架/语言），因此软件本身不依赖于任何具体的量子开发框架。
+
+### 可与具体的量子开发框架联合使用
+PyQuantumKit可与具体的量子开发框架联合使用，生成在该开发框架上可执行的代码。
+
+尽管PyQuantumKit提供了对若干量子开发框架（例如qiskit, pyqpanda3等）的支持，**用户在联合使用时只需要安装自己需要用到的量子开发框架**，无需安装未用到的框架。
+
+扩展性：PyQuantumKit还支持用户添加自定义的量子开发框架。
 
 ## GitHub
-
 PyQuantumKit是基于MIT协议的开源软件，[点此访问](https://github.com/hiquarc/PyQuantumKit)PyQuantumKit的GitHub仓库。
 
 使用`git clone`命令将PyQuantumKit仓库复制到本地：
@@ -109,7 +114,7 @@ print(qpanda_result)        # print running results
 
 ![](../imgs/ghz_qpanda.jpg){ style="width: 50%; height: auto;" }
 
-### 6. 在quafu上运行
+### 6. 在pyquafu上运行
 
 ```python
 print(' ### Run on quafu ### ')

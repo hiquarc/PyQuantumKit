@@ -115,7 +115,7 @@ print(qpbuilder.interpret_output_str('10', 'r'))    # -> {'q1': '0', 'q2': '1'}
 ### 运行结果字典的解读
 由于在大多数量子开发框架中，量子程序运行的结果是由形如 `测量结果'0'/'1'字符串 : 出现次数` 的项构成的字典，可以使用`QProgramBuilder`对象的`interpret_result_dict()`方法来解读整个结果字典。该函数的参数的原型为：
 ```python
-def interpret_result_dict(self, output_dict : dict, protocol : str = 'l') -> list:
+def interpret_result_dict(self, output_dict : dict, protocol : str) -> list:
 ```
 其中`output_dict`是测量结果字典，通常可以直接使用量子线路在`framework`参数相应的量子开发框架上运行结果的字典。`protocol`参数指定按照何种约定进行解读（目前支持`l`和`r`）。
 
