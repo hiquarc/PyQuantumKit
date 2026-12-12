@@ -59,7 +59,7 @@ plugins:
             "量子变量内存布局和量子比特分配": "Memory Layout and Qubit Allocation"
             "测量结果的存放与解读": "Storage and Interpretation of Measurement Results"
             "自定义量子数据类型": "Custom Quantum Data Types"
-            "更新历史": "Changelog"
+            "更新日志": "Changelog"
             "自定义量子开发框架支持": "Custom Quantum Frameworks"
             "内置翻译脚本参考": "Built-in Translation Scripts"
             "量子子例程参考（实验性）": "Quantum Subroutines (experimental)"
@@ -105,7 +105,7 @@ nav:
   #   - 实验性功能总览: experimental/overall.md
   #   - 量子线路模块化构建: experimental/construct.md
   #   - 量子哈密顿量模拟: experimental/hsim.md
-  - 更新历史: changelog.md
+  - 更新日志: changelog.md
 
 
 markdown_extensions:

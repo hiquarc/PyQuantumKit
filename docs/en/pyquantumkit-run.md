@@ -28,7 +28,7 @@ pip install "pyquantumkit-run[qiskit]"
 ```
 
 pyquantumkit-run is maintained by Sun Wei of the Computing Center of the Institute of High Energy Physics, Chinese Academy of Sciences. Contact email:
-sunwei@ihep.ac.cn
+[sunwei@ihep.ac.cn](mailto:sunwei@ihep.ac.cn)
 
 ## Write once, run anywhere
 
